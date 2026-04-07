@@ -6,6 +6,7 @@ import { use, useState } from 'react'
 import { format } from 'date-fns'
 import { toast } from 'sonner'
 import { ExternalLink, ChevronRight, Plus } from 'lucide-react'
+import Link from 'next/link'
 
 type Stage = {
   id: string
@@ -79,6 +80,10 @@ export default function ProcessDetailPage({ params }: { params: Promise<{ id: st
             className="flex items-center gap-2 border px-3 py-2 rounded-lg text-sm hover:bg-gray-50">
             <ExternalLink className="w-4 h-4" /> Client View
           </a>
+          <Link href={`/processes/${id}/edit`}
+            className="flex items-center gap-2 border px-3 py-2 rounded-lg text-sm hover:bg-gray-50">
+            Edit
+          </Link>
           {process.status !== 'completed' && (
             <button onClick={() => advanceMutation.mutate()} disabled={advanceMutation.isPending}
               className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50">

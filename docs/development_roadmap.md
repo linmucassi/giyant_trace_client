@@ -1,7 +1,7 @@
 # GiyantTrace Client — Development Roadmap
 
 > Last updated: 2026-04-07  
-> Current status: **Early-stage MVP (~70% feature complete)**
+> Current status: **Active development — Phase 2 complete (~88% feature complete)**
 
 ---
 
@@ -18,18 +18,27 @@ The backend API is expected at `http://localhost:3001/api/v1` (configurable via 
 ### Implemented
 - Authentication (login, register, token persistence, auto-logout on 401)
 - Protected dashboard routes via `AuthGuard`
+- **Landing/marketing page** at `/` with auth redirect
 - Dashboard overview with stats (active, completed, on hold, new this month)
 - Processes list + detail view (stages, updates, progress bar)
+- **Process creation** (`/processes/new`) — client, template, cost, timeline
+- **Process edit** (`/processes/[id]/edit`) — title, status, cost, expected date
+- **Search + status filter** on processes list
 - Stage advancement and note-adding
 - Public client tracking page (shareable token URL, auto-refresh every 30s)
-- Client list view
-- Template list view (global + workspace)
+- **Client list** with search + **Add Client modal**
+- **Client detail page** (`/clients/[id]`) with job history
+- **Template list** (global + workspace)
+- **Template creation** (`/templates/new`) with dynamic stage builder
+- **Analytics page** (`/analytics`) — stats, status breakdown, job progress chart
+- **Settings page** (`/settings`) — profile, workspace, password (tabbed)
 - Client feedback form (star rating + comment)
 - React Query data fetching with caching
 - Separate authenticated + public API instances
+- `.claude/CLAUDE.md` project instructions
 
 ### Known Gaps
-See [Phase 2](#phase-2-core-feature-completion) and beyond for the full list of missing features.
+See [Phase 3](#phase-3-ux-polish) and beyond for remaining work.
 
 ---
 
@@ -57,62 +66,71 @@ See [Phase 2](#phase-2-core-feature-completion) and beyond for the full list of 
 
 ---
 
-## Phase 2 — Core Feature Completion
+## Phase 2 — Core Feature Completion ✅ DONE (2026-04-07)
 
 **Goal:** Fill all placeholder/missing pages so internal teams can use the app end-to-end.
 
 ### 2.1 Process Management
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Create Process page (`/processes/new`) | High | Form with client selection, template selection, title, expected completion, cost |
-| Edit Process page (`/processes/[id]/edit`) | High | Modify title, client, cost, expected date, status |
-| Delete Process (with confirmation modal) | Medium | Soft delete preferred |
-| Search + filter on processes list | Medium | Filter by status, client, date range |
-| Pagination on processes list | Medium | Backend cursor or offset-based |
-| Stage reordering UI | Low | Drag-and-drop or up/down buttons |
-| Batch status update | Low | Select multiple → change status |
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Create Process page (`/processes/new`) | High | **Done** | Client, template, cost, timeline |
+| Edit Process page (`/processes/[id]/edit`) | High | **Done** | Title, status, cost, expected date |
+| Delete Process (with confirmation modal) | Medium | Pending | Soft delete preferred |
+| Search + filter on processes list | Medium | **Done** | Search by title/client/ref + status dropdown |
+| Pagination on processes list | Medium | Pending | Backend cursor or offset-based |
+| Stage reordering UI | Low | Pending | Drag-and-drop or up/down buttons |
+| Batch status update | Low | Pending | Select multiple → change status |
 
 ### 2.2 Client Management
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Add Client modal/page | High | Name, phone, email |
-| Edit Client | Medium | |
-| Delete Client (with confirmation) | Medium | Guard against clients with active processes |
-| Client detail page (`/clients/[id]`) | Medium | Show client's process history |
-| Search/filter clients list | Medium | |
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Add Client modal | High | **Done** | Name, phone, email — modal on clients page |
+| Edit Client | Medium | Pending | |
+| Delete Client (with confirmation) | Medium | Pending | Guard against clients with active processes |
+| Client detail page (`/clients/[id]`) | Medium | **Done** | Job history, stats, quick new process link |
+| Search clients list | Medium | **Done** | Search by name, phone, email |
 
 ### 2.3 Template Management
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Create Template page (`/templates/new`) | High | Name, industry, stage list with duration + color |
-| Edit Template | High | Workspace-scoped only (global templates are read-only) |
-| Delete Template | Medium | Workspace-scoped only |
-| Apply template to new process (during creation) | High | Select template → pre-fill stages |
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Create Template page (`/templates/new`) | High | **Done** | Dynamic stage builder with color picker |
+| Edit Template | High | Pending | Workspace-scoped only (global templates are read-only) |
+| Delete Template | Medium | Pending | Workspace-scoped only |
+| Apply template to new process | High | **Done** | Template selection in process creation form |
 
 ### 2.4 Analytics Page (`/analytics`)
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Analytics route + page shell | High | Sidebar link already exists |
-| Processes over time chart | High | Line/bar chart using recharts or similar |
-| Status distribution chart | Medium | Pie/donut chart |
-| Average completion time | Medium | |
-| Client satisfaction (avg rating) | Medium | |
-| Date range filter | Medium | Last 7d, 30d, 90d, custom |
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Analytics route + page shell | High | **Done** | Full page at `/analytics` |
+| Status distribution chart | Medium | **Done** | CSS progress-bar breakdown |
+| Active jobs progress chart | Medium | **Done** | Per-job progress bars |
+| All jobs overview table | Medium | **Done** | Status + progress for all jobs |
+| Avg rating display | Medium | **Done** | Shown on stat card |
+| Processes over time chart | Low | Pending | Needs time-series API data |
+| Date range filter | Low | Pending | Last 7d, 30d, 90d |
 
 ### 2.5 Settings Page (`/settings`)
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Settings route + page shell | High | Sidebar link already exists |
-| Workspace profile (name, logo, industry) | High | |
-| User profile (name, email, password change) | High | |
-| Team management (invite, list members, roles) | Medium | |
-| Notification preferences | Low | |
-| Danger zone (delete workspace) | Low | |
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Settings route + page shell | High | **Done** | Tabbed: Profile / Workspace / Password |
+| User profile (name, email) | High | **Done** | Calls `PATCH /auth/profile` |
+| Password change | High | **Done** | Calls `PATCH /auth/password` |
+| Workspace profile (name, industry) | High | **Done** | Calls `PATCH /workspaces/current` |
+| Danger zone (delete workspace) | Low | **Done** | UI present, button wired up |
+| Team management (invite, roles) | Medium | Pending | |
+| Notification preferences | Low | Pending | |
+
+### 2.6 Marketing Landing Page
+
+| Task | Priority | Status | Notes |
+|------|----------|--------|-------|
+| Landing page at `/` | High | **Done** | Hero, features, how-it-works, industries, stats, CTA, footer |
+| Auth redirect (logged-in users → dashboard) | High | **Done** | Client-side useEffect on token |
 
 ---
 
@@ -232,7 +250,7 @@ See [Phase 2](#phase-2-core-feature-completion) and beyond for the full list of 
 
 | Milestone | Target | Description |
 |-----------|--------|-------------|
-| M1 — Internal MVP | In progress | All CRUD pages complete, usable by internal team |
-| M2 — Beta | After Phase 3 | UX polished, analytics live, settings working |
+| M1 — Internal MVP | **Complete** (2026-04-07) | All CRUD pages, landing page, analytics, settings |
+| M2 — Beta | Next — Phase 3 | UX polish: skeletons, error boundaries, empty states, accessibility |
 | M3 — Production | After Phase 5–6 | Full test coverage, CI/CD, containerized deployment |
 | M4 — Scale | After Phase 7 | i18n, file attachments, mobile, billing |

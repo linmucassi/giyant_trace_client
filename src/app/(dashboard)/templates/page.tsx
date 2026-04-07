@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api'
 import { Plus } from 'lucide-react'
+import Link from 'next/link'
 
 type Template = {
   id: string; name: string; industry: string; description?: string; workspaceId?: string
@@ -49,9 +50,12 @@ export default function TemplatesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Templates</h1>
-        <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+        <Link
+          href="/templates/new"
+          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+        >
           <Plus className="w-4 h-4" /> New Template
-        </button>
+        </Link>
       </div>
       {custom.length > 0 && (
         <section>
